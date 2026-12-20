@@ -19,6 +19,10 @@ Landing page with a password-protected product manager at `/admin`. Built with N
 - "New arrivals" stays hidden until there is a product to show.
 - The phone number, Instagram name, categories and sizes are in `lib/shop.js`. The other text is in `app/page.jsx`.
 
+## Storage alerts
+
+The site checks its storage once a day and emails a warning at 80% and 95% full, then weekly. Set `SMTP_USER` (a Gmail address), `SMTP_PASS` (a Google app password) and `CRON_SECRET` (long random text) in Vercel, and optionally `ALERT_EMAIL`, then redeploy.
+
 ## Run it on a computer
 
 Copy `.env.example` to `.env.local`, fill in both values, then run `npm install` and `npm run dev`.

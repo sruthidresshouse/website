@@ -24,7 +24,7 @@ async function shrink(file) {
   }
 }
 
-export default function Manager({ products }) {
+export default function Manager({ products, storage }) {
   const [editing, setEditing] = useState(null);
   const [formKey, setFormKey] = useState(0);
   const [notice, setNotice] = useState('');
@@ -47,10 +47,22 @@ export default function Manager({ products }) {
         <section aria-labelledby="list-title">
           <h2 id="list-title">Products ({products.length})</h2>
           {products.length === 0 && <p>No products yet. The first one you add shows on the website straight away.</p>}
+          {storage && <Storage {...storage} />}
           <ul className="list">{products.map((p) => <Row key={p.id} p={p} onEdit={() => open(p)} onDone={done} />)}</ul>
         </section>
       </div>
     </div></main>
+  );
+}
+
+function Storage({ percent, text }) {
+  const full = percent >= 80;
+  return (
+    <div className={full ? 'storage full' : 'storage'}>
+      <p id="storage-label">Storage used: {text}</p>
+      <meter aria-labelledby="storage-label" min="0" max="100" value={Math.min(100, percent)}>{Math.round(percent)}%</meter>
+      {full && <p>Storage is {Math.floor(percent)}% full. Delete old products to make room.</p>}
+    </div>
   );
 }
 

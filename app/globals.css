@@ -137,6 +137,14 @@ fieldset{margin:0;padding:0;border:0;min-width:0}legend{padding:0;margin-bottom:
 .size input:focus-visible+span{outline:3px solid var(--red);outline-offset:3px}
 .fields .check{flex-direction:row;align-items:center;gap:12px;min-height:44px;margin-block:-8px;font-weight:500}
 .check input{width:22px;height:22px;accent-color:var(--red)}
+.storage{display:flex;flex-direction:column;gap:8px;font-size:16px}
+.storage meter{appearance:none;width:100%;height:10px;border:0;border-radius:5px;background:var(--blush);overflow:hidden}
+.storage meter::-webkit-meter-bar{height:10px;border:0;border-radius:5px;background:var(--blush)}
+.storage meter::-webkit-meter-optimum-value{background:#2F7D4F;border-radius:5px}
+.storage meter::-moz-meter-bar{background:#2F7D4F}
+.storage.full{color:#B00020;font-weight:600}
+.storage.full meter::-webkit-meter-optimum-value{background:#B00020}
+.storage.full meter::-moz-meter-bar{background:#B00020}
 .list{list-style:none;display:flex;flex-direction:column;gap:20px}
 .list li{display:flex;gap:16px;align-items:flex-start}
 .list li>div{min-width:0}
