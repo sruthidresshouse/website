@@ -36,9 +36,8 @@ h3{font-weight:600}
 .hero em{color:var(--bright)}
 .hero-side{flex:1 1 300px;max-width:380px;display:flex;flex-direction:column;gap:22px;align-items:flex-start;font-size:19px}
 
-.rail{padding-top:clamp(36px,5vw,60px);background:linear-gradient(var(--cream),var(--blush));overflow:auto hidden;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.rail-in{min-width:820px;position:relative;padding:10px clamp(20px,5vw,72px) 44px}
+.rail{padding-top:clamp(36px,5vw,60px);background:linear-gradient(var(--cream),var(--blush));overflow:hidden}
+.rail-in{position:relative;padding:10px clamp(20px,5vw,72px) 44px}
 .rod{position:absolute;inset:22px 0 auto;height:10px;background:linear-gradient(#a03a55,#5E0B22 45%,#3d0615);box-shadow:0 5px 10px rgb(94 11 34/.22)}
 .hang{position:relative;display:flex;gap:clamp(14px,2.4vw,36px)}
 .hang a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px;text-decoration:none;color:var(--maroon);font-weight:600;padding-bottom:12px}
@@ -82,6 +81,26 @@ h3{font-weight:600}
 .message{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:18px;background:var(--blush);border-radius:6px;padding:clamp(22px,3vw,34px);font-size:16px}
 .bubble{background:#fff;border-radius:12px 12px 2px 12px;padding:18px 20px;font-size:18px}
 @media(max-width:540px){.choices{flex-basis:100%}}
+
+/* Phones: outfits hang three and two on their own rods, and buttons share one width. */
+@media(max-width:760px){
+.rail-in{padding:10px 16px 36px}
+.rod{display:none}
+.hang{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 8px;isolation:isolate;max-width:480px}
+.hang a{grid-column:span 2;position:relative;gap:8px;padding-bottom:0}
+.hang a:nth-child(4){grid-column:2/span 2}
+.hang a:nth-child(1)::before,.hang a:nth-child(4)::before{content:'';position:absolute;z-index:-1;top:5px;left:-100vw;width:300vw;height:8px;background:linear-gradient(#a03a55,#5E0B22 45%,#3d0615);box-shadow:0 4px 8px rgb(94 11 34/.22)}
+.hang span{padding:0 9px;font-size:14px}
+}
+@media(max-width:540px){
+.logo{width:104px;height:85px}
+.hero h1{font-size:clamp(32px,10vw,44px)}
+.hero-side{max-width:none;align-items:stretch}
+.four{gap:12px;justify-content:space-between}
+.choices [aria-labelledby=q-item] .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.choices .chip{padding:6px 8px;font-size:15px;line-height:1.2}
+.choices [aria-labelledby=q-size] .chip{flex:1 1 0}
+}
 
 footer{background:var(--maroon);color:var(--cream);padding-block:clamp(48px,6vw,72px)}
 .foot{display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between;align-items:flex-end}
