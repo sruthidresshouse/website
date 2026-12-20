@@ -38,7 +38,7 @@ export default async function Home() {
   return (
     <>
       <header className="pad top"><div className="wrap bar">
-        <img src="/logo.png" alt="Sruthi Dress House" className="logo" width="122" height="100" />
+        <img src="/logo.png" alt="Sruthi Dress House" className="logo" width="132" height="132" />
         <nav className="links" aria-label="Main">
           {items.length > 0 && <a href="#new">New arrivals</a>}
           <a href="#kurtis">Kurtis</a><a href="#sarees">Sarees</a><a href="#feeding-nighty">Feeding wear</a>

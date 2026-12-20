@@ -25,7 +25,7 @@ h3{font-weight:600}
 
 .top{padding-block:14px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{width:122px;height:100px;object-fit:contain}
+.logo{width:132px;height:132px;object-fit:contain}
 .links{display:flex;gap:28px;font-size:16px;font-weight:500}
 .links a{color:var(--ink);text-decoration:none}.links a:hover{color:var(--red);text-decoration:underline}
 @media(max-width:900px){.links{display:none}}
@@ -93,7 +93,7 @@ h3{font-weight:600}
 .hang span{padding:0 9px;font-size:14px}
 }
 @media(max-width:540px){
-.logo{width:104px;height:85px}
+.logo{width:108px;height:108px}
 .hero h1{font-size:clamp(32px,10vw,44px)}
 .hero-side{max-width:none;align-items:stretch}
 .four{gap:12px;justify-content:space-between}
