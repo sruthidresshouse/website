@@ -7,11 +7,12 @@ export default function Order() {
   const [size, setSize] = useState('L');
   // What the customer typed, or null while the message still follows their choices.
   const [typed, setTyped] = useState(null);
-  const suggested = `Hi! I am looking for ${askName(item)}${item.sizes.length ? ` in size ${size}` : ''}. Please share what is available.`;
+  const sizeText = !item.sizes.length ? '' : size === 'Free size' ? ' in free size' : ` in size ${size}`;
+  const suggested = `Hi! I am looking for ${askName(item)}${sizeText}. Please share what is available.`;
   const message = typed ?? suggested;
   const choose = (c) => {
     setItem(c);
-    if (c.sizes.length && !c.sizes.includes(size)) setSize(c.sizes[0]);
+    if (c.sizes.length && !c.sizes.includes(size)) setSize(c.sizes.includes('L') ? 'L' : c.sizes[0]);
   };
   return (
     <section id="order" className="pad block"><div className="wrap order">
