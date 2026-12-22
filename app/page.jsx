@@ -1,6 +1,6 @@
 import Order from '@/components/Order';
 import NewArrivals from '@/components/NewArrivals';
-import { hasDatabase, listProducts } from '@/lib/db';
+import { hasDatabase, listProducts, listReviews } from '@/lib/db';
 import { askName, CATEGORIES, INSTAGRAM, PHONE, PHONE_LABEL, whatsapp } from '@/lib/shop';
 
 // Saved changes in /admin show at once; this is only a safety net.
@@ -20,10 +20,10 @@ const InstagramIcon = () => (
   <svg {...icon}><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4.2" /><path d="M17.5 6.5h.01" /></svg>
 );
 
-async function products() {
+async function load(list) {
   if (!hasDatabase()) return [];
   try {
-    return await listProducts();
+    return await list();
   } catch (e) {
     // Let a first deploy finish without a working database. On the live site an
     // error keeps the last good page instead of replacing it with an empty one.
@@ -34,7 +34,7 @@ async function products() {
 }
 
 export default async function Home() {
-  const items = await products();
+  const [items, reviews] = await Promise.all([load(listProducts), load(listReviews)]);
   return (
     <>
       <header className="pad top"><div className="wrap bar">
@@ -42,9 +42,12 @@ export default async function Home() {
         <nav className="links" aria-label="Main">
           {items.length > 0 && <a href="#new">New arrivals</a>}
           <a href="#kurtis">Kurtis</a><a href="#sarees">Sarees</a><a href="#feeding-nighty">Feeding wear</a>
-          <a href="#nightsuits">Night suits</a><a href="#visit">Visit</a>
+          <a href="#nightsuits">Night suits</a>{reviews.length > 0 && <a href="#reviews">Reviews</a>}<a href="#visit">Visit</a>
         </nav>
-        <a href="#order" className="btn small">Order now</a>
+        <div className="bar-end">
+          <img src="/promo/customer.png" alt="Will you be my customer?" className="sticker" width="480" height="528" />
+          <a href="#order" className="btn small">Order now</a>
+        </div>
       </div></header>
       <main>
         <section className="pad hero"><div className="wrap hero-in">
@@ -52,6 +55,7 @@ export default async function Home() {
           <div className="hero-side">
             <p>Kurtis, sarees, feeding wear and nightwear from Saravanampatti, Coimbatore. Pick what you like and order on WhatsApp.</p>
             <a href="#order" className="btn">Order on WhatsApp</a>
+            {items.length > 0 && <a href="#new" className="ask">See new arrivals ↓</a>}
           </div>
         </div></section>
 
@@ -74,17 +78,42 @@ export default async function Home() {
           </div>
         </div></section>
 
-        {items.length > 0 && <NewArrivals products={items} />}
+        <section className="pad block posters" aria-labelledby="signature-title"><div className="wrap stack">
+          <h2 id="signature-title">Signature collection</h2>
+          <div className="poster-pair">
+            <a href={whatsapp('Hi, I want to see the Avaasa brand kurtis in the Buy 3 Get 1 Free offer')} aria-label="Ask about Avaasa brand kurtis on WhatsApp">
+              <img src="/promo/signature.webp" alt="Avaasa brand kurtis, signature collection. Starts from ₹449. Buy 3 get 1 free." width="900" height="1200" loading="lazy" /></a>
+            <a href={whatsapp('Hi, I want to see the Avaasa brand kurtis in the Buy 3 Get 1 Free offer')} aria-label="Ask about the Buy 3 Get 1 Free offer on WhatsApp">
+              <img src="/promo/offer.webp" alt="Avaasa brand kurtis. Buy 3 get 1 free. Starts from ₹449." width="900" height="1126" loading="lazy" /></a>
+          </div>
+        </div></section>
 
         <section className="pad block"><div className="wrap stack">
           <h2>Our collections</h2>
           <ul className="kinds">
             {CATEGORIES.map((c) => (
               <li key={c.id} id={c.id} className={c.wide ? 'wide' : undefined}><a href={whatsapp(`Hi, I want to see the ${askName(c)}`)} aria-label={`Ask about ${askName(c)} on WhatsApp`}>
-                <img src={`/categories/${c.id}.jpg`} alt="" loading="lazy" /><span>{c.label}</span></a></li>
+                {c.photo === false
+                  ? <span className="tile" aria-hidden="true">{c.label}</span>
+                  : <img src={`/categories/${c.id}.jpg`} alt="" loading="lazy" />}<span>{c.label}</span></a></li>
             ))}
           </ul>
         </div></section>
+
+        {items.length > 0 && <NewArrivals products={items} />}
+
+        {reviews.length > 0 && <section id="reviews" className="pad block reviews" aria-labelledby="reviews-title"><div className="wrap stack">
+          <h2 id="reviews-title">What our customers say</h2>
+          <ul className="review-wall">
+            {reviews.map((r) => (
+              <li key={r.id}><figure>
+                {r.photo && <img src={r.photo} alt={r.body ? '' : `Review${r.name ? ' from ' + r.name : ''}`} loading="lazy" />}
+                {r.body && <blockquote>{r.body}</blockquote>}
+                {r.name && <figcaption>{r.name}</figcaption>}
+              </figure></li>
+            ))}
+          </ul>
+        </div></section>}
 
         <Order />
       </main>

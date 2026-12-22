@@ -1,7 +1,7 @@
 import Manager from '@/components/Manager';
 import SignIn from '@/components/SignIn';
 import { isAdmin, MIN_PASSWORD, passwordReady } from '@/lib/auth';
-import { hasDatabase, listProducts } from '@/lib/db';
+import { hasDatabase, listProducts, listReviews } from '@/lib/db';
 import { megabytes, storageUsage } from '@/lib/storage';
 
 export const metadata = { title: 'Shop admin', robots: { index: false, follow: false } };
@@ -20,10 +20,11 @@ export default async function Admin() {
     );
   }
   if (!(await isAdmin())) return <SignIn />;
-  const [products, storage] = await Promise.all([
+  const [products, reviews, storage] = await Promise.all([
     listProducts({ includeHidden: true }),
+    listReviews(),
     // The storage bar is only a help, so a failure here must not block the admin page.
     storageUsage().then((u) => ({ percent: u.percent, text: `${megabytes(u.used)} of ${megabytes(u.limit)}` }), () => null),
   ]);
-  return <Manager products={products} storage={storage} />;
+  return <Manager products={products} reviews={reviews} storage={storage} />;
 }

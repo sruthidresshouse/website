@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Price from '@/components/Price';
 import { CATEGORIES, rupees, whatsapp } from '@/lib/shop';
 
 const STEP = 12;
@@ -32,7 +33,7 @@ function Product({ p }) {
     <article className={p.soldOut ? 'product gone' : 'product'}>
       <img src={p.photo} alt={p.name} loading="lazy" />
       <h3>{p.name}</h3>
-      <p className="price">{rupees(p.price)}</p>
+      <Price p={p} />
       {p.sizes.length > 0 && <p className="sizes">{p.sizes.join(', ')}</p>}
       {p.soldOut
         ? <p className="sold">Sold out</p>
